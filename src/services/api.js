@@ -1,4 +1,5 @@
-const API_BASE_URL = https://blog-server-bl1i.onrender.com/;
+
+const API_BASE_URL = "https://blog-server-bl1i.onrender.com";
 
 /**
  * Universal API request wrapper
@@ -6,10 +7,10 @@ const API_BASE_URL = https://blog-server-bl1i.onrender.com/;
  */
 export async function apiRequest(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
-  const token = localStorage.getItem('techpulse_token');
+  const token = localStorage.getItem("techpulse_token");
 
   const headers = {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...options.headers,
   };
@@ -24,12 +25,15 @@ export async function apiRequest(endpoint, options = {}) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.message || 'API request failed');
+      throw new Error(data.message || "API request failed");
     }
 
     return data;
   } catch (error) {
-    console.error(`[API Error: ${options.method || 'GET'} ${endpoint}]:`, error.message);
+    console.error(
+      `[API Error: ${options.method || "GET"} ${endpoint}]:`,
+      error.message
+    );
     throw error;
   }
 }
