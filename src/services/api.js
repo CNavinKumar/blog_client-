@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "https://blog-server-bl1i.onrender.com";
+const API_BASE_URL = "https://blog-server-1-ptsu.onrender.com/";
 
 /**
  * Universal API request wrapper
